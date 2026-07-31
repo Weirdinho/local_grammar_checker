@@ -185,6 +185,8 @@ def readability(req: ReadabilityRequest):
     """
     from natlas_grammar.readability import score_text  # lazy import, tiny/cheap either way
 
+import utils.transport
+import utils.session
     result = score_text(req.text)
     if result is None:
         return {"error": "no text to score"}
